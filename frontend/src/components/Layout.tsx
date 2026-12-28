@@ -45,7 +45,7 @@ export function Footer() {
       <div className="section">
         <div className="footer-main">
           <div className="footer-identity">
-            <a href="/" className="footer-name">La Javi <em>Paz</em></a>
+            <a href={import.meta.env.BASE_URL} className="footer-name">La Javi <em>Paz</em></a>
             <p>Fundadora &amp; emprendedora</p>
           </div>
           <nav aria-label="Explora La Javi Paz">
@@ -62,6 +62,7 @@ export function Footer() {
             <p>Javiera Paz</p>
             <p>Estocolmo, Suecia · Online</p>
             <a href={`mailto:${email}`}>{email}</a>
+            <a href="https://www.instagram.com/javierapaz.style/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Javiera Paz, @javierapaz.style">@javierapaz.style <Icon /></a>
           </div>
         </div>
         <div className="footer-bottom">

@@ -15,7 +15,6 @@ export default defineConfig({
         output = output.replaceAll(`/${route}/`, `${base}${route}/`);
       }
       output = output.replace(/(?<![a-zA-Z0-9_-])\/#/g, `${base}#`);
-      output = output.replaceAll('href="/"', `href="${base}"`);
       return { code: output, map: null };
     },
   }],

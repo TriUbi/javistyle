@@ -64,7 +64,7 @@ export default function Historia() {
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
       <Header />
       <main id="contenido" className="history-page" ref={page}>
-        <div className="section history-back"><a className="text-link" href="/"><Icon name="arrow-left" /> Volver al inicio</a></div>
+        <div className="section history-back"><a className="text-link" href={import.meta.env.BASE_URL}><Icon name="arrow-left" /> Volver al inicio</a></div>
         <section className="story-intro section" aria-labelledby="story-title">
           <div className="story-intro-copy">
             <p className="eyebrow">CONOCE A JAVI · MI HISTORIA</p>
