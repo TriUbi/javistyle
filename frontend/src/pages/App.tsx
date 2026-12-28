@@ -4,12 +4,13 @@ import React from "react";
 import HeroSlideshow from "../components/HeroSlideshow";
 import { Header, Footer } from "../components/Layout";
 
-import { services, email, contactLink } from "../data/services";
+import { getServices, email, contactLink } from "../data/services";
 
 import { grooveCatalog, grooveInstagram } from "../data/groove";
 
 export default function App({ founder = false }: { founder?: boolean }) {
   const t = useCopy();
+  const services = getServices(t);
   return (
     <>
       <a className="skip-link" href="#contenido">{t.skip}</a>
@@ -26,11 +27,11 @@ export default function App({ founder = false }: { founder?: boolean }) {
             </div>
           ) : (
             <div className="hero-copy">
-              <p className="eyebrow">ASESORÍA DE IMAGEN · ESTOCOLMO Y ONLINE</p>
-              <h1 id="hero-title">Vuelve a<br />sentirte <em>tú.</em></h1>
-              <p className="intro">¿Tu imagen ya no refleja quién eres hoy? Te acompaño a descubrir los colores, las prendas y los detalles que te representan, para vestirte con intención y sentirte más segura en tu día a día.</p>
-              <a className="button" href="#contacto">Quiero encontrar mi estilo <Icon name="arrow-up-right" /></a>
-              <p className="hero-note">Empecemos con una conversación gratuita de 30 minutos.</p>
+              <p className="eyebrow">{t.advisoryLabel}</p>
+              <h1 id="hero-title">{t.feel}<br />{t.yourself} <em>{t.again}</em></h1>
+              <p className="intro">{t.advisoryIntro}</p>
+              <a className="button" href="#contacto">{t.findStyle} <Icon name="arrow-up-right" /></a>
+              <p className="hero-note">{t.freeStart}</p>
             </div>
           )}
         </section>
@@ -58,7 +59,7 @@ export default function App({ founder = false }: { founder?: boolean }) {
                     </svg>
                   </a>
                 </div>
-                <a className="project-card" href="/asesoria/">
+                <a className="project-card" href={t.link("/asesoria/")}>
                   <span>{t.consulting}</span>
                   <small>{t.project} <Icon /></small>
                 </a>
@@ -66,11 +67,11 @@ export default function App({ founder = false }: { founder?: boolean }) {
             </div>
           ) : (
             <div className="philosophy-content">
-              <p className="eyebrow">UNA MIRADA MÁS PERSONAL</p>
-              <h2 id="philosophy-title">No necesitas ser otra persona.<br />Necesitas reconocerte en lo que llevas.</h2>
+              <p className="eyebrow">{t.personal}</p>
+              <h2 id="philosophy-title">{t.change}<br />{t.recognise}</h2>
               <hr className="philosophy-divider" />
-              <p className="philosophy-description">Tu vida cambia. Tu imagen también puede acompañarte. Partimos de quién eres, de lo que te gusta y de cómo quieres sentirte para construir un estilo que tenga sentido para ti.</p>
-              <a className="philosophy-link" href="#contacto">ENCUENTRA TU PUNTO DE PARTIDA <Icon name="arrow-up-right" /></a>
+              <p className="philosophy-description">{t.evolve}</p>
+              <a className="philosophy-link" href="#contacto">{t.findStart} <Icon name="arrow-up-right" /></a>
             </div>
           )}
         </section>
@@ -87,23 +88,23 @@ export default function App({ founder = false }: { founder?: boolean }) {
         ) : (
           <section className="services services-preview section" id="servicios" aria-labelledby="services-title">
             <div className="section-heading">
-              <div><p className="eyebrow">CINCO FORMAS DE EMPEZAR</p><h2 id="services-title">De «no sé qué ponerme»<br />a «esto se siente mío».</h2></div>
-              <p>No tienes que saber qué necesitas.<br />Lo descubrimos en la primera conversación.</p>
+              <div><p className="eyebrow">{t.five}</p><h2 id="services-title">{t.nothing}<br />{t.mine}</h2></div>
+              <p>{t.unsure}<br />{t.togetherFirst}</p>
             </div>
             <div className="service-grid">
               {services.map((service, index) => (
-                <a href={`/servicios/#${service.id}`} aria-label={`Ver servicio: ${service.name}`} className="service" data-service={service.id} key={service.id}>
+                <a href={t.link(`/servicios/#${service.id}`)} aria-label={`${t.seeService}: ${service.name}`} className="service" data-service={service.id} key={service.id}>
                   <div className="service-visual">
                     <img className="service-photo" src={`/img/${service.photo}.jpg`} alt={service.alt} width={service.photo === 'DSC02503' ? 1067 : 1280} height="1600" loading="lazy" decoding="async" />
                     <span className="service-image-button">{service.name}</span>
                   </div>
-                  <span className="service-number">0{index + 1} / TU PUNTO DE PARTIDA</span>
+                  <span className="service-number">0{index + 1} {t.startingPoint}</span>
                   <h3>{service.name}</h3>
                   <span className="service-tag">{service.benefit}</span>
                 </a>
               ))}
             </div>
-            <a className="button" href="/servicios/">Explora los servicios <Icon name="arrow-up-right" /></a>
+            <a className="button" href={t.link("/servicios/")}>{t.seeServices} <Icon name="arrow-up-right" /></a>
           </section>
         )}
         <section className="meet-javi" aria-labelledby="meet-javi-title">
@@ -114,7 +115,7 @@ export default function App({ founder = false }: { founder?: boolean }) {
               <h2 id="meet-javi-title">{t.meet}<em>Javi.</em></h2>
               <p>{t.bio}</p>
               <p>{t.approach}</p>
-              <a className="button" href="/mi-historia/">{t.readStory} <Icon name="arrow-up-right" /></a>
+              <a className="button" href={t.link("/mi-historia/")}>{t.readStory} <Icon name="arrow-up-right" /></a>
             </div>
             <div className="meet-javi-moments" aria-hidden="true">
               <img src="/img/DSC02278.jpg" alt="" width="1280" height="1600" loading="lazy" decoding="async" />
@@ -130,7 +131,7 @@ export default function App({ founder = false }: { founder?: boolean }) {
             <article><span className="service-number">{t.stepTwo}</span><h3>{t.possibilities}</h3><p>{t.explore}</p></article>
             <article><span className="service-number">{t.stepThree}</span><h3>{t.everyday}</h3><p>{t.outfits}</p></article>
           </div>
-          <a className="text-link" href="/metodo/">{t.method} <Icon name="arrow-up-right" /></a>
+          <a className="text-link" href={t.link("/metodo/")}>{t.method} <Icon name="arrow-up-right" /></a>
         </section>
         <section className="contact section" id="contacto" aria-labelledby="contact-title">
           <p className="eyebrow">{t.first}</p>

@@ -18,7 +18,7 @@ function navigation(t: ReturnType<typeof useCopy>) {
 
 function NavigationLinks({ onSelect }: { onSelect?: () => void }) {
   const t = useCopy();
-  return <>{navigation(t).map(([url, label]) => <a key={url} href={url} onClick={onSelect}>{label}</a>)}<a href="#contacto" onClick={onSelect}>{t.start} <Icon /></a></>;
+  return <>{navigation(t).map(([url, label]) => <a key={url} href={t.link(url)} onClick={onSelect}>{label}</a>)}<a href="#contacto" onClick={onSelect}>{t.start} <Icon /></a></>;
 }
 
 export function Header({ overlay = false, founder = false }) {
@@ -28,16 +28,16 @@ export function Header({ overlay = false, founder = false }) {
   const [open, setOpen] = useState(false);
   const closeMenu = () => menu.current?.close();
   return <header id="arriba" className={`header${overlay ? ' header-overlay' : ''}`}>
-    <a className="brand" href={founder ? "#inicio" : "/asesoria/"}>La Javi Paz<span> {founder ? t.brand.toLowerCase() : "asesoría de imagen"}</span></a>
+    <a className="brand" href={founder ? "#inicio" : t.link("/asesoria/")}>La Javi Paz<span> {founder ? t.brand.toLowerCase() : t.consulting.toLowerCase()}</span></a>
     <nav className="desktop-nav" aria-label={t.primary}><NavigationLinks /></nav>
-    {founder && <LanguageSwitcher />}
+    <LanguageSwitcher />
     <button className="menu-toggle" ref={toggle} type="button" aria-label={t.open} aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded={open} onClick={() => { menu.current?.showModal(); setOpen(true); }}><Icon name="menu" /></button>
     <dialog className="mobile-menu" id="mobile-menu" ref={menu} aria-labelledby="mobile-menu-title" onClose={() => { setOpen(false); toggle.current?.focus(); }} onClick={(event) => { if (event.target === menu.current) closeMenu(); }}>
       <div className="mobile-menu-panel">
         <div className="mobile-menu-collage" aria-hidden="true">
           {['DSC02274', 'DSC02554', 'DSC02443', 'DSC02299'].map((photo) => <img key={photo} src={`/img/${photo}.jpg`} alt="" width="1280" height="1600" loading="lazy" decoding="async" />)}
         </div>
-        <div className="mobile-menu-heading"><span id="mobile-menu-title" className="brand">La Javi Paz<span> {founder ? t.brand.toLowerCase() : "asesoría de imagen"}</span></span><button type="button" className="menu-close" aria-label={t.close} onClick={closeMenu}><Icon name="close" /></button></div>
+        <div className="mobile-menu-heading"><span id="mobile-menu-title" className="brand">La Javi Paz<span> {founder ? t.brand.toLowerCase() : t.consulting.toLowerCase()}</span></span><button type="button" className="menu-close" aria-label={t.close} onClick={closeMenu}><Icon name="close" /></button></div>
         <p className="eyebrow">{t.tagline}</p>
         <nav aria-label={t.mobile}><NavigationLinks onSelect={closeMenu} /></nav>
         <p className="mobile-menu-note">{t.where}</p>
@@ -53,12 +53,12 @@ export function Footer() {
       <div className="section">
         <div className="footer-main">
           <div className="footer-identity">
-            <a href={import.meta.env.BASE_URL} className="footer-name">La Javi <em>Paz</em></a>
+            <a href={t.link(import.meta.env.BASE_URL)} className="footer-name">La Javi <em>Paz</em></a>
             <p>{t.brand}</p>
           </div>
           <nav aria-label={t.footerNav}>
             <h2>{t.exploreNav}</h2>
-            {navigation(t).map(([url, label]) => <a key={url} href={url}>{label}</a>)}
+            {navigation(t).map(([url, label]) => <a key={url} href={t.link(url)}>{label}</a>)}
           </nav>
           <div className="footer-groove">
             <h2>Groove Studios</h2>

@@ -4,6 +4,7 @@ import { LanguageContext, languages, useCopy, type Language } from '../i18n/inde
 export default function LanguageSwitcher() {
   const { language, select } = useContext(LanguageContext);
   const t = useCopy();
+  if (!select) return null;
   return (
     <label className="language-switch">
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -13,7 +14,7 @@ export default function LanguageSwitcher() {
       </svg>
       <span aria-hidden="true">{language.toUpperCase()}</span>
       <select aria-label={t.language} value={language}
-        onChange={event => select?.(event.currentTarget.value as Language)}>
+        onChange={event => select(event.currentTarget.value as Language)}>
         {Object.entries(languages).map(([code, name]) => (
           <option key={code} value={code} lang={code}>{name}</option>
         ))}

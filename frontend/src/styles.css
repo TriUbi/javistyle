@@ -748,3 +748,8 @@ body:has(.mobile-menu[open]){overflow:hidden}
   .header:has(.language-switch) .brand span {font-size:9px;letter-spacing:.05em}
 }
 :lang(sv) .project-card > span {font-size:12cqi}
+
+.header:not(.header-overlay) .language-switch {text-shadow:none}
+@media (max-width:380px) {
+  :lang(sv) .service-detail h2 {font-size:clamp(25px,8.2vw,31px)}
+}

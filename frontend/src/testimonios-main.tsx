@@ -1,8 +1,4 @@
-import React from "react";
-import { createRoot } from "react-dom/client";
-import Testimonios from "./pages/Testimonios";
-import "./styles.css";
+import { renderPage } from './i18n/Page';
+import Testimonios from './pages/Testimonios';
 
-createRoot(document.getElementById("root")!).render(
-  <React.StrictMode><Testimonios /></React.StrictMode>
-);
+renderPage('testimonios', <Testimonios />);

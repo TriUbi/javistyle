@@ -1,8 +1,4 @@
-import React from "react";
-import { createRoot } from "react-dom/client";
-import Historia from "./pages/Historia";
-import "./styles.css";
+import { renderPage } from './i18n/Page';
+import Historia from './pages/Historia';
 
-createRoot(document.getElementById("root")!).render(
-  <React.StrictMode><Historia /></React.StrictMode>
-);
+renderPage('historia', <Historia />);

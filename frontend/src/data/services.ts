@@ -1,10 +1,15 @@
+import type { Copy } from "../i18n/index";
+
 export const email = 'javipazsalinaspinto@gmail.com';
-export const services = [
-  { id: 'colorimetria', name: 'Colorimetría', photo: 'DSC02503', alt: 'Asesora y clienta explorando colores frente al espejo', need: 'No sabes qué colores te favorecen y sientes que tu rostro ha perdido su luz.', description: 'Descubrimos tu paleta personal: los tonos que iluminan tu piel y tu mirada.', benefit: 'Te ves descansada, presente, viva. Como si la luz volviera a habitarte.', subject: 'Quiero conocer mi paleta personal' },
-  { id: 'morfologia-estilo', name: 'Morfología y estilo personal', photo: 'DSC02649', alt: 'Asesora con cinta métrica junto a una selección de prendas', need: 'La ropa no te queda como quisieras y no entiendes por qué.', description: 'Trabajamos tu silueta y estilo para realzar lo que amas y equilibrar tu figura con sutileza.', benefit: 'Te mueves con seguridad. Tu ropa por fin acompaña tu cuerpo.', subject: 'Me interesa morfología y estilo personal' },
-  { id: 'visajismo', name: 'Visajismo', photo: 'DSC02390', alt: 'Asesora observando los rasgos de una clienta durante una sesión', need: 'Sientes que tu cabello, accesorios o escotes no acompañan tu rostro.', description: 'Diseñamos los elementos que enmarcan tu rostro y resaltan tus rasgos únicos.', benefit: 'Te reconoces en el espejo. Vuelves a ti.', subject: 'Me interesa una sesión de visajismo' },
-  { id: 'armario', name: 'Reconstrucción de armario', photo: 'DSC02665', alt: 'Clienta probando una prenda frente al espejo con su asesora', need: 'Tu clóset está lleno y aún así no tienes qué ponerte.', description: 'Organizamos y curamos tu vestuario para que cada prenda tenga propósito.', benefit: 'Vestirte vuelve a ser un gesto ligero, casi un ritual.', subject: 'Quiero reconstruir mi armario' },
-  { id: 'integral', name: 'Asesoría integral', photo: 'DSC02299', alt: 'Conversación de asesoría con cartas de color y referencias de estilo', need: 'Quieres una transformación completa y consciente de tu imagen personal.', description: 'Acompañamiento total: color, forma, rostro, armario y presencia.', benefit: 'Caminas distinta. Hablas distinta. Vuelves a ser tú, en una versión más auténtica.', subject: 'Me interesa la asesoría integral' },
-] as const;
+export function getServices(t: Copy) {
+  return [
+    { id: 'colorimetria', name: t["colorimetria"], photo: 'DSC02503', alt: t.colourPhoto, need: t.colourNeed, description: t.colourWork, benefit: t.colourBenefit, subject: t.colourSubject },
+    { id: 'morfologia-estilo', name: t["morfologia-estilo"], photo: 'DSC02649', alt: t.shapePhoto, need: t.shapeNeed, description: t.shapeWork, benefit: t.shapeBenefit, subject: t.shapeSubject },
+    { id: 'visajismo', name: t["visajismo"], photo: 'DSC02390', alt: t.facePhoto, need: t.faceNeed, description: t.faceWork, benefit: t.faceBenefit, subject: t.faceSubject },
+    { id: 'armario', name: t["armario"], photo: 'DSC02665', alt: t.closetPhoto, need: t.closetNeed, description: t.closetWork, benefit: t.closetBenefit, subject: t.closetSubject },
+    { id: 'integral', name: t["integral"], photo: 'DSC02299', alt: t.fullPhoto, need: t.fullNeed, description: t.fullWork, benefit: t.fullBenefit, subject: t.fullSubject },
+  ] as const;
+}
+
 export const contactLink = (subject: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 

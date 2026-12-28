@@ -1,15 +1,16 @@
 import { useCopy } from "../i18n/index";
 import Icon from "./Icon";
 import React, { useEffect, useRef, useState } from 'react';
-import { email, services } from '../data/services';
+import { email, getServices } from '../data/services';
 
 export default function ContactModal() {
   const t = useCopy();
-  const options = [
+  const services = React.useMemo(() => getServices(t), [t]);
+  const options = React.useMemo(() => [
     { id: 'initial', label: t.initial, message: t.initialMessage },
     ...services.map(({ id }) => ({ id, label: t[id], message: t[`${id}Message` as const] })),
     { id: 'help', label: t.help, message: t.helpMessage },
-  ];
+  ], [services, t]);
   const initialService = t.initial;
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLAnchorElement>(null);
@@ -29,11 +30,9 @@ export default function ContactModal() {
       const isRequest = href.startsWith(`mailto:${email}`) && link.classList.contains('button');
       if (!isContact && !isRequest) return;
       event.preventDefault();
-      const subject = href.includes('?') ? new URLSearchParams(href.split('?')[1]).get('subject') : '';
-      const chosen = services.find((item) => item.subject === subject);
-      const selectedService = chosen ? t[chosen.id] : initialService;
-      setService(selectedService);
-      setMessage(options.find(option => option.id === chosen?.id)?.message ?? t.initialMessage);
+      const selected = options.find(option => option.id === link.dataset.serviceId) ?? options[0];
+      setService(selected.label);
+      setMessage(selected.message);
       setPrepared(false);
       setMailLink('');
       dialog.current.querySelector('form')?.reset();
@@ -42,7 +41,7 @@ export default function ContactModal() {
     };
     document.addEventListener('click', handleClick);
     return () => document.removeEventListener('click', handleClick);
-  }, [t]);
+  }, [options]);
 
   const close = () => dialog.current?.close();
   const submit = (event: React.FormEvent<HTMLFormElement>) => {

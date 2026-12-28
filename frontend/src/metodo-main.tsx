@@ -1,8 +1,4 @@
-import React from "react";
-import { createRoot } from "react-dom/client";
-import Metodo from "./pages/Metodo";
-import "./styles.css";
+import { renderPage } from './i18n/Page';
+import Metodo from './pages/Metodo';
 
-createRoot(document.getElementById("root")!).render(
-  <React.StrictMode><Metodo /></React.StrictMode>
-);
+renderPage('metodo', <Metodo />);

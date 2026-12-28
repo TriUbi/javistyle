@@ -5,20 +5,27 @@ import sv from './sv';
 
 export const languages = { es: 'Español', en: 'English', sv: 'Svenska' };
 export type Language = keyof typeof languages;
-const translations: Record<Language, typeof es> = { es, en, sv };
+export type Copy = typeof es;
 
 export const LanguageContext = createContext<{
   language: Language;
   select?: (language: Language) => void;
 }>({ language: 'es' });
 
-export function useCopy() {
-  return translations[useContext(LanguageContext).language];
+function localize(copy: Copy, language: Language) {
+  return {
+    ...copy,
+    link(path: string) {
+      if (language === 'es') return path;
+      const url = new URL(path, location.href);
+      url.searchParams.set('lang', language);
+      return url.pathname + url.search + url.hash;
+    },
+  };
 }
 
-export function updateMetadata(language: Language) {
-  const t = translations[language];
-  document.documentElement.lang = language;
-  document.title = `La Javi Paz · ${t.brand}`;
-  document.querySelector('meta[name="description"]')?.setAttribute('content', t.description);
+const translations = { es: localize(es, 'es'), en: localize(en, 'en'), sv: localize(sv, 'sv') };
+
+export function useCopy() {
+  return translations[useContext(LanguageContext).language];
 }

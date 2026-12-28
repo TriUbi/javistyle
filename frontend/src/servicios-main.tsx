@@ -1,8 +1,4 @@
-import React from "react";
-import { createRoot } from "react-dom/client";
-import Servicios from "./pages/Servicios";
-import "./styles.css";
+import { renderPage } from './i18n/Page';
+import Servicios from './pages/Servicios';
 
-createRoot(document.getElementById("root")!).render(
-  <React.StrictMode><Servicios /></React.StrictMode>
-);
+renderPage('servicios', <Servicios />);
