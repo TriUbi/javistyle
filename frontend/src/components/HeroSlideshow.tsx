@@ -7,9 +7,9 @@ const advisorySlides = [
 ];
 
 const founderSlides = [
+  { photo: 'DSC02278', position: 'center 14%', mobilePosition: 'center top', alt: 'Javiera sonriendo mientras revisa una revista' },
   { photo: 'DSC02875', position: 'center 13%', mobilePosition: 'center top', alt: 'Javiera Paz entre plantas' },
   { photo: 'DSC02723', position: 'center 8%', mobilePosition: 'center top', alt: 'Javiera trabajando en su mesa' },
-  { photo: 'DSC02278', position: 'center 14%', mobilePosition: 'center top', alt: 'Javiera sonriendo mientras revisa una revista' },
   { photo: 'DSC02299', position: 'center 22%', mobilePosition: 'center top', alt: 'Javiera conversando con una clienta' },
 ];
 
