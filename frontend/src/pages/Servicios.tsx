@@ -5,6 +5,11 @@ import { Header, Footer } from "../components/Layout";
 import { services, contactLink } from "../data/services";
 
 export default function Servicios() {
+  React.useLayoutEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
   return (
     <>
       <a className="skip-link" href="#contenido">Saltar al contenido</a>

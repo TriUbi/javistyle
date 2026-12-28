@@ -55,8 +55,8 @@
 
 /* Burgundy call-to-action buttons inspired by the supplied reference. */
 .button,.philosophy-link,.hero .button,.service-image-button{display:inline-flex;align-items:center;justify-content:center;gap:24px;padding:20px 30px;border:2px solid #fff;border-radius:0;background:var(--burgundy);color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:700;line-height:1.4;letter-spacing:.07em;text-align:center;text-transform:uppercase;transition:background-color .2s ease}
-.button:hover,.philosophy-link:hover,.hero .button:hover,.service-image-button:hover{background:var(--burgundy-hover);border-color:#fff;color:#fff}
-.button:focus-visible,.philosophy-link:focus-visible,.service-image-button:focus-visible{outline:3px solid var(--burgundy);outline-offset:4px}
+.button:hover,.philosophy-link:hover,.hero .button:hover,.service:hover .service-image-button{background:var(--burgundy-hover);border-color:#fff;color:#fff}
+.button:focus-visible,.philosophy-link:focus-visible,.service:focus-visible{outline:3px solid var(--burgundy);outline-offset:4px}
 .hero .button:focus-visible,.philosophy-link:focus-visible{outline-color:#fff}
 .service-visual{position:relative;margin-bottom:24px}
 .service-visual .service-photo{margin-bottom:0}

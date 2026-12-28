@@ -14,7 +14,7 @@ export default defineConfig({
       for (const route of ['img', 'asesoria', 'blog', 'servicios', 'metodo', 'testimonios', 'mi-historia']) {
         output = output.replaceAll(`/${route}/`, `${base}${route}/`);
       }
-      output = output.replaceAll('/#', `${base}#`);
+      output = output.replace(/(?<![a-zA-Z0-9_-])\/#/g, `${base}#`);
       output = output.replaceAll('href="/"', `href="${base}"`);
       return { code: output, map: null };
     },

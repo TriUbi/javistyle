@@ -90,17 +90,15 @@ export default function App({ founder = false }: { founder?: boolean }) {
             </div>
             <div className="service-grid">
               {services.map((service, index) => (
-                <article className="service" data-service={service.id} key={service.id}>
+                <a href={`/servicios/#${service.id}`} aria-label={`Ver servicio: ${service.name}`} className="service" data-service={service.id} key={service.id}>
                   <div className="service-visual">
                     <img className="service-photo" src={`/img/${service.photo}.jpg`} alt={service.alt} width={service.photo === 'DSC02503' ? 1067 : 1280} height="1600" loading="lazy" decoding="async" />
-                    {service.id !== 'colorimetria' && (
-                      <a className="service-image-button" href={`/servicios/#${service.id}`} aria-label={`Descubrir ${service.name}`}>{service.name}</a>
-                    )}
+                    <span className="service-image-button">{service.name}</span>
                   </div>
                   <span className="service-number">0{index + 1} / TU PUNTO DE PARTIDA</span>
                   <h3>{service.name}</h3>
                   <span className="service-tag">{service.benefit}</span>
-                </article>
+                </a>
               ))}
             </div>
             <a className="button" href="/servicios/">Explora los servicios <Icon name="arrow-up-right" /></a>
