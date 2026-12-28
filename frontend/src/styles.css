@@ -706,3 +706,45 @@ body:has(.mobile-menu[open]){overflow:hidden}
 }
 
 .service[data-service="colorimetria"] .service-photo {object-fit:cover;object-position:center top}
+
+.language-switch {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  flex:none;
+  min-width:54px;
+  min-height:44px;
+  font:600 12px/1 Arial,sans-serif;
+  letter-spacing:.06em;
+  text-shadow:0 1px 5px #000;
+}
+.language-switch::after {
+  content:"";
+  width:6px;
+  height:6px;
+  border:solid currentColor;
+  border-width:0 1px 1px 0;
+  transform:translateY(-2px) rotate(45deg);
+}
+.language-switch select {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  cursor:pointer;
+  font-size:16px;
+}
+.language-switch:focus-within {outline:2px solid currentColor}
+@media(max-width:900px) {
+  .header:has(.language-switch) {gap:6px}
+  .language-switch {margin-left:auto}
+  .language-switch + .menu-toggle {margin-left:0;flex-shrink:0}
+}
+@media(max-width:480px) {
+  .header:has(.language-switch) .brand {font-size:clamp(16px,5vw,22px);letter-spacing:.06em}
+  .header:has(.language-switch) .brand span {font-size:9px;letter-spacing:.05em}
+}
+:lang(sv) .project-card > span {font-size:12cqi}
