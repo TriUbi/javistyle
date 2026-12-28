@@ -68,7 +68,7 @@ export default function App({ founder = false }: { founder?: boolean }) {
               <h2 id="philosophy-title">No necesitas ser otra persona.<br />Necesitas reconocerte en lo que llevas.</h2>
               <hr className="philosophy-divider" />
               <p className="philosophy-description">Tu vida cambia. Tu imagen también puede acompañarte. Partimos de quién eres, de lo que te gusta y de cómo quieres sentirte para construir un estilo que tenga sentido para ti.</p>
-              <a className="philosophy-link" href="/servicios/">ENCUENTRA TU PUNTO DE PARTIDA <Icon name="arrow-up-right" /></a>
+              <a className="philosophy-link" href="#contacto">ENCUENTRA TU PUNTO DE PARTIDA <Icon name="arrow-up-right" /></a>
             </div>
           )}
         </section>
