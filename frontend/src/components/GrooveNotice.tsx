@@ -7,13 +7,21 @@ const dismissedKey = 'groove-notice-dismissed';
 export default function GrooveNotice() {
   const [visible, setVisible] = useState(false);
 
+  const [footerVisible, setFooterVisible] = useState(false);
+
   useEffect(() => {
     try {
       if (sessionStorage.getItem(dismissedKey)) return;
     } catch { /* El navegador puede bloquear el almacenamiento. */ }
 
     const timer = window.setTimeout(() => setVisible(true), 3000);
-    return () => window.clearTimeout(timer);
+    const footer = document.querySelector('.site-footer');
+    const observer = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting));
+    if (footer) observer.observe(footer);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+    };
   }, []);
 
   function dismiss() {
@@ -23,7 +31,7 @@ export default function GrooveNotice() {
     } catch { /* El cierre sigue funcionando en esta página. */ }
   }
 
-  if (!visible) return null;
+  if (!visible || footerVisible) return null;
 
   return (
     <aside className="groove-notice" aria-label="GROOVE Studios" onKeyDown={event => {
