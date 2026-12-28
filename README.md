@@ -1,15 +1,16 @@
 # La Javi Paz
 
-En hemsida på spanska byggd med React och vanlig CSS. Vite används för
-utvecklingsserver och produktionsbygge. Inga andra paket eller externa typsnitt.
+En hemsida på spanska byggd med React, TypeScript och vanlig CSS. Vite används för
+utvecklingsserver och produktionsbygge.
 
 ## Struktur
 
 - `frontend/index.html`: HTML-ingång.
-- `frontend/src/main.jsx`: startar React.
-- `frontend/src/App.jsx`: sidans innehåll.
+- `frontend/src/main.tsx`: startar React.
+- `frontend/src/main.tsx`: personlig startsida.
+- `frontend/src/pages/App.tsx`: startsida för bildrådgivning på `/asesoria/`.
 - `frontend/src/styles.css`: responsiv design.
-- `backend/`: reserverad för framtida server och betalningar.
+- `backend/`: lokal Express-server i TypeScript, fristående från webbplatsen.
 
 ## Öppna sidan
 
@@ -49,7 +50,7 @@ Originalen i Downloads har inte ändrats. Inga bilder från referenshemsidan anv
 - `/servicios/`: tjänster och kontakt för varje rådgivning.
 - `/mi-historia/`: separat sida om Javiera, med egen HTML-ingång och metadata.
 
-Vite bygger alla sex sidorna utan routerpaket.
+Vite bygger sidorna utan routerpaket.
 
 ## Fotos adicionales disponibles
 
@@ -64,13 +65,15 @@ Estas seis fotos están guardadas para futuras secciones.
 
 ## Blog
 
+El blog está oculto en el menú y excluido de la compilación pública. Se puede revisar en desarrollo en `/blog/`. Para reincorporarlo, cambia `blogEnabled` en `frontend/src/features.ts` a `true` y vuelve a compilar.
+
 `/blog/` visar en tidningsliknande sida med kategorifilter. Artiklar öppnas via
 `/blog/?articulo=<slug>`. Fyra redaktionella utkast finns i
-`frontend/src/data/articles.js` för granskning före publicering.
+`frontend/src/data/articles.ts` för granskning före publicering.
 
 ## GitHub Pages
 
-El workflow `.github/workflows/pages.yml` publica las seis páginas al hacer push
+El workflow `.github/workflows/pages.yml` publica las páginas habilitadas al hacer push
 a `main`. En GitHub, selecciona Settings → Pages → Source → GitHub Actions.
 El proyecto usa Flexbox para sus distribuciones y conserva el formulario por correo.
 
@@ -79,3 +82,18 @@ Para comprobar una publicación bajo el nombre del repositorio:
 ```sh
 SITE_BASE_PATH=/lajavipaz/ npm run build
 ```
+
+## Desarrollo con TypeScript
+
+Usa Node.js 22.13 o posterior. Ejecuta desde la raíz del proyecto
+
+```sh
+npm ci --prefix frontend
+npm ci --prefix backend
+npm run typecheck
+```
+
+- `npm run dev` inicia Vite. Las páginas están en `frontend/src/pages` y los componentes compartidos en `frontend/src/components`.
+- `npm run dev:backend` inicia el [backend local](backend/README.md) en otra terminal si lo necesitas.
+- `npm run build` valida y compila el frontend para GitHub Pages.
+- `npm run build:backend` compila el servidor por separado.

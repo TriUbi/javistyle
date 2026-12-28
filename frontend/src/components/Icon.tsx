@@ -10,6 +10,6 @@ const paths = {
   'star': 'm12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.6l6.2-.9Z',
 };
 
-export default function Icon({ name = 'arrow-up-right', className = '' }) {
+export default function Icon({ name = 'arrow-up-right', className = '' }: { name?: keyof typeof paths; className?: string }) {
   return <svg className={`icon ${className}`} viewBox="0 0 24 24" fill={name === 'star' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={paths[name]} /></svg>;
 }

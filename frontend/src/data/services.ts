@@ -5,6 +5,6 @@ export const services = [
   { id: 'visajismo', name: 'Visajismo', photo: 'DSC02390', alt: 'Asesora observando los rasgos de una clienta durante una sesión', need: 'Sientes que tu cabello, accesorios o escotes no acompañan tu rostro.', description: 'Diseñamos los elementos que enmarcan tu rostro y resaltan tus rasgos únicos.', benefit: 'Te reconoces en el espejo. Vuelves a ti.', subject: 'Me interesa una sesión de visajismo' },
   { id: 'armario', name: 'Reconstrucción de armario', photo: 'DSC02665', alt: 'Clienta probando una prenda frente al espejo con su asesora', need: 'Tu clóset está lleno y aún así no tienes qué ponerte.', description: 'Organizamos y curamos tu vestuario para que cada prenda tenga propósito.', benefit: 'Vestirte vuelve a ser un gesto ligero, casi un ritual.', subject: 'Quiero reconstruir mi armario' },
   { id: 'integral', name: 'Asesoría integral', photo: 'DSC02299', alt: 'Conversación de asesoría con cartas de color y referencias de estilo', need: 'Quieres una transformación completa y consciente de tu imagen personal.', description: 'Acompañamiento total: color, forma, rostro, armario y presencia.', benefit: 'Caminas distinta. Hablas distinta. Vuelves a ser tú, en una versión más auténtica.', subject: 'Me interesa la asesoría integral' },
-];
-export const contactLink = (subject) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+] as const;
+export const contactLink = (subject: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 

@@ -4,7 +4,7 @@ export default function PageMotion() {
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sections = [...document.querySelectorAll('main section')].filter((section) => !section.matches('.hero,[data-reveal]') && !section.closest('[data-reveal]'));
-    let observer;
+    let observer: IntersectionObserver | undefined;
     const configure = () => {
       observer?.disconnect();
       sections.forEach((section) => section.classList.remove('section-pending', 'section-entered'));
@@ -14,13 +14,13 @@ export default function PageMotion() {
           if (!isIntersecting) return;
           target.classList.remove('section-pending');
           target.classList.add('section-entered');
-          observer.unobserve(target);
+          observer?.unobserve(target);
         });
       }, { threshold: 0.04, rootMargin: '0px 0px -16px 0px' });
       sections.forEach((section) => {
         if (section.getBoundingClientRect().top >= window.innerHeight) {
           section.classList.add('section-pending');
-          observer.observe(section);
+          observer?.observe(section);
         }
       });
     };

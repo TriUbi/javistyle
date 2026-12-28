@@ -1,4 +1,5 @@
-export const articles = [
+import type { Article } from '../types/article';
+export const articles: Article[] = [
   { slug: 'un-armario-que-te-acompane', category: 'Armario', title: 'Tu clóset está lleno. ¿Y si lo que falta es claridad?', excerpt: 'Una mirada a las prendas que ya tienes para descubrir lo que de verdad acompaña tu vida.', photo: 'DSC02566', alt: 'Javi y una clienta revisando prendas en un armario', time: '3 min', sections: [
     ['Empieza por tu vida', 'Antes de contar prendas, piensa en una semana habitual. ¿Cómo repartes tu tiempo? ¿Qué necesitas llevar al trabajo, a una salida o en una tarde tranquila? Un armario útil empieza por esas situaciones concretas.'],
     ['Mira lo que ya eliges', 'Separa las prendas a las que vuelves una y otra vez. Observa qué comparten: un tejido cómodo, una silueta, un color o una sensación. Esas pequeñas pistas pueden decirte más sobre tu estilo que una lista de tendencias.'],

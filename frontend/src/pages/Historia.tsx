@@ -1,14 +1,15 @@
-import Icon from "./components/Icon.jsx";
+import { grooveCatalog, grooveInstagram } from "../data/groove";
+import Icon from "../components/Icon";
 import React, { useEffect, useRef } from "react";
-import { Header, Footer } from "./components/Layout.jsx";
+import { Header, Footer } from "../components/Layout";
 
-function StoryPhoto({ photo, alt, caption, className = '' }) {
+function StoryPhoto({ photo, alt, caption, className = '' }: { photo: string; alt: string; caption?: string; className?: string }) {
   return (
     <figure className={`story-photo ${className}`} data-reveal>
       <div className="story-photo-frame">
         <img src={`/img/${photo}.jpg`} alt={alt} loading="lazy" decoding="async" onLoad={(event) => {
           const figure = event.currentTarget.closest('figure');
-          if (figure.dataset.entered === 'true') figure.classList.add('photo-captured');
+          if (figure?.dataset.entered === 'true') figure.classList.add('photo-captured');
         }} />
       </div>
       {caption && <figcaption>{caption}</figcaption>}
@@ -17,13 +18,14 @@ function StoryPhoto({ photo, alt, caption, className = '' }) {
 }
 
 export default function Historia() {
-  const page = useRef(null);
+  const page = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const elements = [...page.current.querySelectorAll('[data-reveal]')];
+    if (!page.current) return;
+    const elements = [...page.current.querySelectorAll<HTMLElement>('[data-reveal]')];
     if (!('IntersectionObserver' in window)) return;
-    let observer;
+    let observer: IntersectionObserver | undefined;
     const configure = () => {
       observer?.disconnect();
       elements.forEach((element) => { element.classList.remove('reveal-pending', 'photo-captured'); delete element.dataset.entered; });
@@ -33,18 +35,18 @@ export default function Historia() {
           if (entry.isIntersecting) {
             entry.target.classList.remove('reveal-pending');
             if (entry.target.classList.contains('story-photo')) {
-              entry.target.dataset.entered = 'true';
+              entry.target.setAttribute('data-entered', 'true');
               const image = entry.target.querySelector('img');
-              if (image.complete && image.naturalWidth > 0) entry.target.classList.add('photo-captured');
+              if (image?.complete && image.naturalWidth > 0) entry.target.classList.add('photo-captured');
             }
-            observer.unobserve(entry.target);
+            observer?.unobserve(entry.target);
           }
         });
       }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
       elements.forEach((element) => {
         if (element.getBoundingClientRect().top >= window.innerHeight) {
           element.classList.add('reveal-pending');
-          observer.observe(element);
+          observer?.observe(element);
         }
       });
     };
@@ -67,7 +69,7 @@ export default function Historia() {
           <div className="story-intro-copy">
             <p className="eyebrow">CONOCE A JAVI · MI HISTORIA</p>
             <h1 id="story-title">Crucé un océano<br />y, en el camino,<br /><em>me perdí de mí.</em></h1>
-            <p className="story-lead">Soy Javiera Paz. Mi camino en la asesoría de imagen comenzó con una búsqueda personal: volver a reconocerme.</p>
+            <p className="story-lead">Soy Javiera Paz. Descubrí mi potencial en una búsqueda personal para volver a reconocerme. Y proyectos hermosos nacieron.</p>
             <p className="story-location">De Chile a Suecia · Una imagen con intención</p>
           </div>
           <img className="story-intro-portrait" src="/img/DSC02274.jpg" alt="Javiera sonriendo mientras comparte referencias de estilo durante una asesoría" width="1280" height="1600" fetchPriority="high" />
@@ -84,8 +86,21 @@ export default function Historia() {
             <StoryPhoto photo="DSC02626" alt="Javiera tomando notas entre cartas de color y herramientas de asesoría" caption="Un camino que empezó por observar y escuchar." className="story-pair-detail" />
           </div>
         </section>
+        <section className="groove-band" aria-labelledby="story-groove-title" data-reveal>
+          <div className="story-groove section">
+            <div className="groove-logo">
+              <img src="/img/groove-studios.jpg" alt="GROOVE Studios" width="986" height="1401" loading="lazy" />
+            </div>
+            <div>
+              <p className="eyebrow">GROOVE STUDIOS</p>
+              <h2 id="story-groove-title">Volver a mí también fue <em>volver a crear.</em></h2>
+              <p>Mientras buscaba volver a reconocerme, redescubrí cuánto disfruto imaginar algo y darle forma. Así también nació Groove Studios.</p>
+              <a className="text-link" href={grooveCatalog} target="_blank" rel="noopener noreferrer">Ver el catálogo de GROOVE Studios <Icon /></a>
+            </div>
+          </div>
+        </section>
         <section className="story-quote" aria-label="La filosofía de Javiera" data-reveal>
-          <p className="eyebrow">LO QUE DESCUBRÍ EN EL CAMINO</p>
+          <p className="eyebrow">Asesora de Imagen</p>
           <blockquote>«La imagen personal es una forma silenciosa de <em>elegancia.</em>»</blockquote>
           <p className="story-signature">Javiera Paz</p>
         </section>
@@ -118,6 +133,12 @@ export default function Historia() {
           <p>Una conversación inicial gratuita de 30 minutos para conocerte<br />y descubrir qué asesoría encaja con lo que necesitas hoy.</p>
           <a className="button" href="mailto:javipazsalinaspinto@gmail.com?subject=Quiero%20solicitar%20mi%20conversaci%C3%B3n%20inicial">Empecemos por una conversación <Icon name="arrow-up-right" /></a>
           <p className="contact-note">Presencial en Estocolmo · Online desde donde estés</p>
+        </section>
+        <section className="groove-band" aria-labelledby="gift-title" data-reveal>
+          <div className="contact section story-gift">
+            <h2 id="gift-title">Quiero personalizar un regalo <em>contigo.</em></h2>
+            <a className="button" href={grooveInstagram} target="_blank" rel="noopener noreferrer">Descubre Groove y hablemos <Icon /></a>
+          </div>
         </section>
       </main>
       <Footer />

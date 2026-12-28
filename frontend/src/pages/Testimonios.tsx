@@ -1,7 +1,7 @@
-import Icon from "./components/Icon.jsx";
+import Icon from "../components/Icon";
 import React from "react";
-import { Header, Footer } from "./components/Layout.jsx";
-import { contactLink } from "./data/services.js";
+import { Header, Footer } from "../components/Layout";
+import { contactLink } from "../data/services";
 
 const examples = [
   { name: 'Camila', photo: 'DSC02443', service: 'Colorimetría', quote: 'Compraba colores porque se veían bonitos en otras personas. En la sesión entendí cuáles quería llevar cerca del rostro y cómo combinarlos. Ahora entro a una tienda con una idea mucho más clara.' },

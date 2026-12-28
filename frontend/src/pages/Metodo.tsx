@@ -1,7 +1,7 @@
-import Icon from "./components/Icon.jsx";
+import Icon from "../components/Icon";
 import React from "react";
-import { Header, Footer } from "./components/Layout.jsx";
-import { contactLink } from "./data/services.js";
+import { Header, Footer } from "../components/Layout";
+import { contactLink } from "../data/services";
 
 const steps = [
   { id: 'conversacion', title: 'Conversación', description: 'Una sesión inicial para conocer tu estilo, tu cotidiano y la imagen que quieres proyectar.', photo: 'DSC02261', alt: 'Javi conversando con una clienta durante una sesión de asesoría', detail: 'Tu historia y tu día a día son nuestro punto de partida.' },

@@ -1,7 +1,8 @@
-import Icon from "./components/Icon.jsx";
+import GrooveNotice from "../components/GrooveNotice";
+import Icon from "../components/Icon";
 import React from "react";
-import { Header, Footer } from "./components/Layout.jsx";
-import { services, contactLink } from "./data/services.js";
+import { Header, Footer } from "../components/Layout";
+import { services, contactLink } from "../data/services";
 
 export default function Servicios() {
   return (
@@ -11,12 +12,12 @@ export default function Servicios() {
       <main id="contenido" className="services-page">
         <section className="services-intro section" aria-labelledby="services-page-title">
           <p className="eyebrow">LA JAVI PAZ · ESTOCOLMO Y ONLINE</p>
-          <h1 id="services-page-title">Cinco caminos para<br />volver a <em>ti misma.</em></h1>
-          <p>Color, forma, rostro y armario. Una asesoría que empieza por conocerte y te ayuda a expresar quién eres hoy, en Estocolmo y online.</p>
+          <h1 id="services-page-title">Fundadora de Groove Studios<br />&amp; <em>Asesora de Imagen</em></h1>
+          <p>Descubre cómo te puedo ayudar a desbloquear tu mejor versión y personalizar tus regalos especiales.</p>
           <div className="services-hero-collage">
-            <img src="/img/DSC02494.jpg" alt="Materiales y rueda de color para explorar tu paleta personal" width="1067" height="1600" decoding="async" />
-            <img src="/img/DSC02261.jpg" alt="Javi escuchando a una clienta durante una asesoría" width="1600" height="1067" fetchPriority="high" />
-            <img src="/img/DSC02566.jpg" alt="Selección de prendas junto a una clienta en su armario" width="1067" height="1600" decoding="async" />
+            <img src="/img/DSC02261.jpg" alt="Javi conversando con una clienta durante una asesoría" width="1600" height="1066" fetchPriority="high" />
+            <img src="/img/DSC02554.jpg" alt="Javi y una clienta compartiendo una sonrisa al probar colores" width="1280" height="1600" />
+            <img src="/img/DSC02390.jpg" alt="Javi asesorando a una clienta frente al espejo" width="1280" height="1600" />
           </div>
           <a className="button" href="#asesorias">Descubre las asesorías <Icon name="arrow-down" /></a>
         </section>
@@ -90,6 +91,7 @@ export default function Servicios() {
         </section>
       </main>
       <Footer />
+      <GrooveNotice />
     </>
   );
 }

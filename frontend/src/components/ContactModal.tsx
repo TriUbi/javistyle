@@ -1,6 +1,6 @@
-import Icon from "./Icon.jsx";
+import Icon from "./Icon";
 import React, { useEffect, useRef, useState } from 'react';
-import { email, services } from '../data/services.js';
+import { email, services } from '../data/services';
 
 const initialService = 'Conversación inicial gratuita · 30 minutos';
 const requestMessages = {
@@ -14,16 +14,17 @@ const requestMessages = {
 };
 
 export default function ContactModal() {
-  const dialog = useRef(null);
-  const opener = useRef(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLAnchorElement>(null);
   const [service, setService] = useState(initialService);
   const [message, setMessage] = useState(requestMessages[initialService]);
   const [prepared, setPrepared] = useState(false);
   const [mailLink, setMailLink] = useState('');
 
   useEffect(() => {
-    const handleClick = (event) => {
+    const handleClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!(event.target instanceof Element) || !dialog.current) return;
       const link = event.target.closest('a');
       if (!link) return;
       const href = link.getAttribute('href') || '';
@@ -38,7 +39,7 @@ export default function ContactModal() {
       setMessage(requestMessages[selectedService]);
       setPrepared(false);
       setMailLink('');
-      dialog.current.querySelector('form').reset();
+      dialog.current.querySelector('form')?.reset();
       opener.current = link;
       if (!dialog.current.open) dialog.current.showModal();
     };
@@ -46,8 +47,8 @@ export default function ContactModal() {
     return () => document.removeEventListener('click', handleClick);
   }, []);
 
-  const close = () => dialog.current.close();
-  const submit = (event) => {
+  const close = () => dialog.current?.close();
+  const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
     const name = String(fields.get('name')).trim();
@@ -63,19 +64,19 @@ export default function ContactModal() {
 
   return (
     <dialog className="contact-modal" ref={dialog} aria-labelledby="contact-modal-title" aria-describedby="contact-modal-description"
-      onClose={() => { const trigger = opener.current?.getClientRects().length ? opener.current : document.querySelector('.menu-toggle'); trigger?.focus(); }} onClick={(event) => { if (event.target === dialog.current) { const bounds = dialog.current.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) close(); } }}>
+      onClose={() => { const trigger = opener.current?.getClientRects().length ? opener.current : document.querySelector<HTMLButtonElement>('.menu-toggle'); trigger?.focus(); }} onClick={(event) => { if (event.target === dialog.current) { const bounds = dialog.current.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) close(); } }}>
       <button className="contact-modal-close" type="button" onClick={close} aria-label="Cerrar formulario"><Icon name="close" /></button>
       <p className="eyebrow">LA JAVI PAZ · EMPECEMOS POR TI</p>
       <h2 id="contact-modal-title">Cuéntame tu <em>momento.</em></h2>
       <p id="contact-modal-description">Completa tus datos y abriremos tu app de correo con el mensaje listo para revisar y enviar a Javi.</p>
       <form onSubmit={submit}>
         <div className="contact-form-row">
-          <label htmlFor="request-name">Tu nombre<input id="request-name" name="name" autoComplete="name" required maxLength="100" /></label>
-          <label htmlFor="request-email">Tu email<input id="request-email" name="email" type="email" autoComplete="email" required maxLength="254" /></label>
+          <label htmlFor="request-name">Tu nombre<input id="request-name" name="name" autoComplete="name" required maxLength={100} /></label>
+          <label htmlFor="request-email">Tu email<input id="request-email" name="email" type="email" autoComplete="email" required maxLength={254} /></label>
         </div>
-        <label htmlFor="request-service">¿Qué te interesa?<select id="request-service" name="service" value={service} onChange={(event) => { setService(event.target.value); setMessage(requestMessages[event.target.value]); setPrepared(false); }}><option>{initialService}</option>{services.map((item) => <option key={item.id}>{item.name}</option>)}<option>Quiero orientación para elegir</option></select></label>
+        <label htmlFor="request-service">¿Qué te interesa?<select id="request-service" name="service" value={service} onChange={(event) => { setService(event.target.value); setMessage(requestMessages[event.target.value as keyof typeof requestMessages]); setPrepared(false); }}><option>{initialService}</option>{services.map((item) => <option key={item.id}>{item.name}</option>)}<option>Quiero orientación para elegir</option></select></label>
         <label htmlFor="request-mode">¿Cómo prefieres la asesoría?<select id="request-mode" name="mode"><option>Online</option><option>Presencial en Estocolmo</option><option>Por decidir</option></select></label>
-        <label htmlFor="request-message">Cuéntame qué buscas<textarea id="request-message" name="message" value={message} onChange={(event) => { setMessage(event.target.value); setPrepared(false); }} rows="5" required maxLength="1500" placeholder="¿En qué etapa estás? ¿Qué te gustaría cambiar o descubrir de tu estilo?" /></label>
+        <label htmlFor="request-message">Cuéntame qué buscas<textarea id="request-message" name="message" value={message} onChange={(event) => { setMessage(event.target.value); setPrepared(false); }} rows={5} required maxLength={1500} placeholder="¿En qué etapa estás? ¿Qué te gustaría cambiar o descubrir de tu estilo?" /></label>
         <p className="contact-form-note">Tus datos se incluirán en el correo. El mensaje se envía cuando pulses «Enviar» en tu app de correo.</p>
         <button className={`button${service === initialService ? ' button-free-consultation' : ''}`} type="submit">Abrir mi correo <Icon name="arrow-up-right" /></button>
         {prepared && <div className="contact-form-status" role="status"><p>El mensaje está preparado. Si tu app no se abrió, comprueba que tienes una app de correo configurada o <a href={mailLink}>intenta abrirlo de nuevo</a>.</p><p>También puedes escribir directamente a <a href={`mailto:${email}`}>{email}</a>.</p></div>}

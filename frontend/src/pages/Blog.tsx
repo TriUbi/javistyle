@@ -1,12 +1,13 @@
-import Icon from "./components/Icon.jsx";
+import type { Article } from '../types/article';
+import Icon from "../components/Icon";
 import React, { useState } from "react";
-import { Header, Footer } from "./components/Layout.jsx";
-import { articles } from "./data/articles.js";
-import { contactLink } from "./data/services.js";
+import { Header, Footer } from "../components/Layout";
+import { articles } from "../data/articles";
+import { contactLink } from "../data/services";
 
-const articleLink = (article) => `/blog/?articulo=${article.slug}`;
+const articleLink = (article: Article) => `/blog/?articulo=${article.slug}`;
 
-function ArticleCard({ article }) {
+function ArticleCard({ article }: { article: Article }) {
   return <article className="blog-card">
     <a href={articleLink(article)} className="blog-card-photo"><img src={`/img/${article.photo}.jpg`} alt={article.alt} width="1280" height="1600" loading="lazy" /></a>
     <p className="eyebrow">{article.category} · {article.time} de lectura</p>
