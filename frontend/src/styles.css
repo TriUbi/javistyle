@@ -700,3 +700,9 @@ body:has(.mobile-menu[open]){overflow:hidden}
 @media(max-width:600px) {
   .footer-bottom {flex-direction:column;align-items:flex-start}
 }
+
+@media (max-width:760px) {
+  .service > .service-number, .service > h3 {order:-1}
+}
+
+.service[data-service="colorimetria"] .service-photo {object-fit:cover;object-position:center top}
