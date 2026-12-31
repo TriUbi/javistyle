@@ -2,7 +2,7 @@ import Questions from "../components/Questions";
 import AsesoriaDetalles from "./AsesoriaDetalles";
 import { useCopy } from "../i18n/index";
 import Icon from "../components/Icon";
-import React from "react";
+import GrooveNotice from "../components/GrooveNotice";
 import HeroSlideshow from "../components/HeroSlideshow";
 import { Header, Footer } from "../components/Layout";
 
@@ -93,6 +93,13 @@ export default function App({ founder = false }: { founder?: boolean }) {
               <div><p className="eyebrow">{t.five}</p><h2 id="services-title">{t.nothing}<br />{t.mine}</h2></div>
               <p>{t.unsure}<br />{t.togetherFirst}</p>
             </div>
+            <nav className="services-index" aria-label={t.browseLabel}>
+              {services.map((service, index) => (
+                <a key={service.id} href={`#${service.id}`}>
+                  <span>0{index + 1}</span><span>{service.name}</span><Icon name="arrow-down" />
+                </a>
+              ))}
+            </nav>
             <div className="service-grid">
               {services.map((service, index) => (
                 <a href={`#${service.id}`} aria-label={`${t.seeService}: ${service.name}`} className="service" data-service={service.id} key={service.id}>
@@ -109,25 +116,7 @@ export default function App({ founder = false }: { founder?: boolean }) {
             <a className="button" href="#detalles">{t.seeServices} <Icon name="arrow-up-right" /></a>
           </section>
         )}
-        {!founder && <AsesoriaDetalles />}
-        {founder ? <Questions includeGroove /> : (
-          <section className="meet-javi" aria-labelledby="meet-javi-title">
-            <div className="meet-javi-inner">
-              <img className="meet-javi-portrait" src="/img/DSC02274.jpg" alt={t.smile} width="1280" height="1600" loading="lazy" decoding="async" />
-              <div className="meet-javi-copy">
-                <p className="eyebrow">{t.about}</p>
-                <h2 id="meet-javi-title">{t.meet}<em>Javi.</em></h2>
-                <p>{t.bio}</p>
-                <p>{t.approach}</p>
-                <a className="button" href={t.link("/mi-historia/")}>{t.readStory} <Icon name="arrow-up-right" /></a>
-              </div>
-              <div className="meet-javi-moments" aria-hidden="true">
-                <img src="/img/DSC02278.jpg" alt="" width="1280" height="1600" loading="lazy" decoding="async" />
-                <img src="/img/DSC02554.jpg" alt="" width="1280" height="1600" loading="lazy" decoding="async" />
-              </div>
-            </div>
-          </section>
-        )}
+        {founder ? <Questions includeGroove /> : <AsesoriaDetalles />}
         <section className="method section" id="metodo" aria-labelledby="method-title">
           <p className="eyebrow">{t.process}</p>
           <h2 id="method-title">{t.listen}<br />{t.build}</h2>
@@ -136,7 +125,11 @@ export default function App({ founder = false }: { founder?: boolean }) {
             <article><span className="service-number">{t.stepTwo}</span><h3>{t.possibilities}</h3><p>{t.explore}</p></article>
             <article><span className="service-number">{t.stepThree}</span><h3>{t.everyday}</h3><p>{t.outfits}</p></article>
           </div>
-          <a className="text-link" href={t.link("/metodo/")}>{t.method} <Icon name="arrow-up-right" /></a>
+          {founder ? (
+            <a className="text-link" href={t.link("/metodo/")}>{t.method} <Icon name="arrow-up-right" /></a>
+          ) : (
+            <a className="text-link" href="#contacto">{t.book} <Icon name="arrow-up-right" /></a>
+          )}
         </section>
         <section className="contact section" id="contacto" aria-labelledby="contact-title">
           <p className="eyebrow">{t.first}</p>
@@ -166,6 +159,7 @@ export default function App({ founder = false }: { founder?: boolean }) {
         )}
       </main>
       <Footer />
+      {!founder && <GrooveNotice />}
     </>
   );
 }

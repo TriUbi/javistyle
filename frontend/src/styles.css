@@ -758,3 +758,33 @@ body:has(.mobile-menu[open]){overflow:hidden}
 .services-faq-list details + h3.eyebrow {margin-top:42px}
 .services-faq-list a {color:var(--burgundy);text-decoration:underline;text-underline-offset:3px}
 .home-faq h2 {font-size:clamp(30px,3.55vw,50px)}
+.services-preview .services-index {
+  margin:0 0 32px;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+}
+.services-index a {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  gap:8px;
+  min-height:56px;
+  padding:10px 12px;
+  text-align:center;
+  text-wrap:balance;
+  hyphens:auto;
+  overflow-wrap:anywhere;
+}
+@media (min-width:761px) and (max-width:1220px) {
+  .services-index a {grid-template-columns:1fr auto;grid-template-rows:auto 1fr;text-align:left;padding:10px}
+  .services-index a .icon {grid-column:2;grid-row:1}
+  .services-index a span:nth-child(2) {grid-column:1/-1}
+}
+@media (max-width:760px) {
+  .services-preview .services-index {grid-template-columns:100%}
+  .services-index a {min-height:44px;text-align:left;font-size:12px}
+}
+.consultation-notice {background:var(--paper);border-left:4px solid var(--burgundy)}
+.consultation-notice a {display:block;padding:20px 40px 20px 20px}
+.consultation-notice p {text-wrap:balance}
+.consultation-notice span {min-height:28px}
+body:has(.contact-modal[open]) .consultation-notice {visibility:hidden}

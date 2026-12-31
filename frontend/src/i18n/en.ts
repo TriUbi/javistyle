@@ -202,7 +202,7 @@ export default {
   "needs": "What do you need",
   "todayQuestion": "today?",
   "focus": "We can focus on one area or look at your personal style as a whole.",
-  "browseLabel": "Browse services",
+  "browseLabel": "Explore consultations",
   "transformation": "What we’ll work on",
   "feeling": "How it feels",
   "getStarted": "I’m ready to start",
