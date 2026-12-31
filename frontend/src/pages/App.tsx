@@ -49,9 +49,9 @@ export default function App({ founder = false }: { founder?: boolean }) {
               <p className="project-prompt">{t.prompt}</p>
               <div className="project-cards">
                 <div className="project-card groove-card">
-                  <a className="groove-catalog" href={grooveCatalog} target="_blank" rel="noopener noreferrer">
+                  <a className="groove-catalog" href={t.link("/groove/")}>
                     <div className="groove-logo"><img src="/img/groove-studios.jpg" alt="GROOVE Studios" width="986" height="1401" loading="lazy" /></div>
-                    <small>{t.catalog} <Icon /></small>
+                    <small>{t.project} <Icon /></small>
                   </a>
                   <a className="groove-instagram" href={grooveInstagram} target="_blank" rel="noopener noreferrer" aria-label={t.instagram}>
                     <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
