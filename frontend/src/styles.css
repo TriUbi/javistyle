@@ -753,3 +753,8 @@ body:has(.mobile-menu[open]){overflow:hidden}
 @media (max-width:380px) {
   :lang(sv) .service-detail h2 {font-size:clamp(25px,8.2vw,31px)}
 }
+
+.services-faq-list h3.eyebrow {color:var(--burgundy);margin-bottom:0;padding-bottom:14px;border-bottom:1px solid var(--line);text-transform:uppercase}
+.services-faq-list details + h3.eyebrow {margin-top:42px}
+.services-faq-list a {color:var(--burgundy);text-decoration:underline;text-underline-offset:3px}
+.home-faq h2 {font-size:clamp(30px,3.55vw,50px)}

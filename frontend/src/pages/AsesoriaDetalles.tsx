@@ -1,3 +1,4 @@
+import Questions from "../components/Questions";
 import { useCopy } from "../i18n/index";
 import Icon from "../components/Icon";
 import React from "react";
@@ -30,17 +31,7 @@ export default function AsesoriaDetalles() {
             </section>
           ))}
         </div>
-        <section className="services-faq section" aria-labelledby="services-faq-title">
-          <div className="services-faq-heading"><p className="eyebrow">{t.before}</p><h2 id="services-faq-title">{t.questions}<br />{t.clarity} <em>{t.next}</em></h2></div>
-          <img className="services-faq-photo" src="/img/DSC02626.jpg" alt={t.consultationNotes} width="1280" height="1600" loading="lazy" decoding="async" />
-          <div className="services-faq-list">
-            <details><summary>{t.faqChoose}</summary><p>{t.answerChoose}</p></details>
-            <details><summary>{t.faqWhere}</summary><p>{t.answerWhere}</p></details>
-            <details><summary>{t.faqFull}</summary><p>{t.answerFull}</p></details>
-            <details><summary>{t.faqWardrobe}</summary><p>{t.answerWardrobe}</p></details>
-            <details><summary>{t.faqBook}</summary><p>{t.answerBook}</p></details>
-          </div>
-        </section>
+        <Questions />
     </>
   );
 }
