@@ -1,3 +1,4 @@
+import AsesoriaDetalles from "./AsesoriaDetalles";
 import { useCopy } from "../i18n/index";
 import Icon from "../components/Icon";
 import React from "react";
@@ -93,7 +94,7 @@ export default function App({ founder = false }: { founder?: boolean }) {
             </div>
             <div className="service-grid">
               {services.map((service, index) => (
-                <a href={t.link(`/servicios/#${service.id}`)} aria-label={`${t.seeService}: ${service.name}`} className="service" data-service={service.id} key={service.id}>
+                <a href={`#${service.id}`} aria-label={`${t.seeService}: ${service.name}`} className="service" data-service={service.id} key={service.id}>
                   <div className="service-visual">
                     <img className="service-photo" src={`/img/${service.photo}.jpg`} alt={service.alt} width={service.photo === 'DSC02503' ? 1067 : 1280} height="1600" loading="lazy" decoding="async" />
                     <span className="service-image-button">{service.name}</span>
@@ -104,9 +105,10 @@ export default function App({ founder = false }: { founder?: boolean }) {
                 </a>
               ))}
             </div>
-            <a className="button" href={t.link("/servicios/")}>{t.seeServices} <Icon name="arrow-up-right" /></a>
+            <a className="button" href="#detalles">{t.seeServices} <Icon name="arrow-up-right" /></a>
           </section>
         )}
+        {!founder && <AsesoriaDetalles />}
         <section className="meet-javi" aria-labelledby="meet-javi-title">
           <div className="meet-javi-inner">
             <img className="meet-javi-portrait" src="/img/DSC02274.jpg" alt={t.smile} width="1280" height="1600" loading="lazy" decoding="async" />

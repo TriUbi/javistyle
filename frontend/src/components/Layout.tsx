@@ -10,8 +10,7 @@ import Icon from "./Icon";
 
 function navigation(t: ReturnType<typeof useCopy>) {
   return [
-  ['/servicios/', t.services], ['/mi-historia/', t.story],
-  ['/asesoria/', t.advice],
+  ['/asesoria/', t.advice], ['/mi-historia/', t.story],
   ...(blogEnabled ? [['/blog/', 'Blog']] : []),
   ];
 }

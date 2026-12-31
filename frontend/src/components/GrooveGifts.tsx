@@ -4,28 +4,6 @@ import { giftCopy, models, prices } from '../data/grooveGifts';
 import { LanguageContext, languages, type Language } from '../i18n/index';
 import Icon from './Icon';
 
-function Message({ text }: { text: string }) {
-  const { language } = useContext(LanguageContext);
-  const t = giftCopy[language];
-  const [status, setStatus] = useState<'copy' | 'copied' | 'manual'>('copy');
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(text);
-      setStatus('copied');
-    } catch {
-      setStatus('manual');
-    }
-  }
-
-  return (
-    <div className="gift-message">
-      <p>{text}</p>
-      <button type="button" onClick={copy} aria-live="polite">{t[status]}</button>
-    </div>
-  );
-}
-
 export default function GrooveGifts() {
   const { language } = useContext(LanguageContext);
   const t = giftCopy[language];
@@ -36,7 +14,6 @@ export default function GrooveGifts() {
   const [inside, setInside] = useState<Language>();
   const price = prices[design][size];
   const title = `Nº ${model.id} · ${model[language]}`;
-  const message = `${t.hello} ${title}. ${t.design}: ${t[design]}, ${size} ${t.unit}. ${t.language}: ${languages[inside ?? language]}. ${t.ask}`;
 
   function move(direction: number) {
     const row = gallery.current;
@@ -107,12 +84,13 @@ export default function GrooveGifts() {
       </div>
     </section>
     <section id="mensaje" className="gift-contact" aria-labelledby="message-title">
-      <div className="section">
-        <p className="eyebrow">03 / {t.availability}</p>
-        <h2 id="message-title">{t.finish}</h2>
-        <p className="gift-intro">{t.explain}</p>
-        <Message key={message} text={message} />
-        <a href={grooveInstagram} target="_blank" rel="noopener noreferrer">{t.action} <Icon /></a>
+      <div className="section gift-inquiry">
+        <img src="/img/DSC02723.jpg" alt={t.portrait} width="1066" height="1600" loading="lazy" />
+        <div>
+          <p className="eyebrow">03 / {t.availability}</p>
+          <h2 id="message-title">{t.finish}</h2>
+          <a href={grooveInstagram} target="_blank" rel="noopener noreferrer">{t.action} <Icon /></a>
+        </div>
       </div>
     </section>
   </>;

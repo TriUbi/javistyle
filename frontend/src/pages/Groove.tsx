@@ -1,9 +1,10 @@
 import { useContext } from 'react';
-import { Header } from '../components/Layout';
+import { Footer, Header } from '../components/Layout';
 import Icon from '../components/Icon';
+import GrooveNotice from '../components/GrooveNotice';
 import GrooveGifts from '../components/GrooveGifts';
 import { giftCopy } from '../data/grooveGifts';
-import { grooveCatalog, grooveInstagram } from '../data/groove';
+import { grooveCatalog } from '../data/groove';
 import { LanguageContext, useCopy } from '../i18n/index';
 
 const copy = {
@@ -55,13 +56,8 @@ export default function Groove() {
         </section>
         <GrooveGifts />
       </main>
-      <footer>
-        <div className="section studio-footer">
-          <a href={t.link(import.meta.env.BASE_URL)}><Icon name="arrow-left" /> La Javi Paz</a>
-          <span>© 2027 Groove Studios</span>
-          <a href={grooveInstagram} target="_blank" rel="noopener noreferrer">@studiosgroove <Icon /></a>
-        </div>
-      </footer>
+      <GrooveNotice advice />
+      <Footer />
     </div>
   );
 }

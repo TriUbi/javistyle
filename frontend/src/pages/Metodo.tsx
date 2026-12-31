@@ -60,7 +60,7 @@ export default function Metodo() {
           <p>{t.introSession}<br />{t.goals}</p>
           <a className="button button-free-consultation" href={contactLink(t.callSubject)}>{t.book} <Icon name="arrow-up-right" /></a>
           <p className="contact-note">{t.location}</p>
-          <a className="text-link" href={t.link("/servicios/")}>{t.viewOptions} <Icon name="arrow-up-right" /></a>
+          <a className="text-link" href={t.link("/asesoria/#servicios")}>{t.viewOptions} <Icon name="arrow-up-right" /></a>
         </section>
       </main>
       <Footer />

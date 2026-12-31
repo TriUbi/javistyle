@@ -127,7 +127,7 @@ export default function Historia() {
             <h2 id="story-today-title">{t.yourStory}<br />{t.ourStart} <em>{t.starting}</em></h2>
             <p>{t.guide}</p>
             <p>{t.startingTalk}</p>
-            <a className="button" href={t.link("/servicios/")}>{t.match} <Icon name="arrow-up-right" /></a>
+            <a className="button" href={t.link("/asesoria/#servicios")}>{t.match} <Icon name="arrow-up-right" /></a>
           </div>
         </section>
         <section className="contact section" aria-labelledby="history-contact-title" data-reveal>

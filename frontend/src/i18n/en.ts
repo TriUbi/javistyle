@@ -123,7 +123,7 @@ export default {
   "unsure": "It’s fine to be unsure where to start.",
   "togetherFirst": "We’ll figure it out together on our first call.",
   "startingPoint": "/ YOUR STARTING POINT",
-  "seeServices": "Explore all services",
+  "seeServices": "Explore all consultations",
   "home": "Back to home",
   "myStory": "MEET JAVI · MY STORY",
   "ocean": "I crossed an ocean",

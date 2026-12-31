@@ -45,7 +45,7 @@
 .studio-copy h1 {font-size:clamp(52px,6.6vw,94px);line-height:1}
 .studio-intro {max-width:45ch;margin-top:26px;font-size:clamp(16px,1.3vw,19px)}
 .studio-actions {display:flex;align-items:center;flex-wrap:wrap;gap:20px 28px;margin-top:34px}
-.studio-actions a,.studio-footer a {display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:600}
+.studio-actions a {display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:600}
 .studio-actions a:first-child {background:#14120e;color:var(--groove-yellow);padding:16px 24px;border-radius:36px}
 .studio-actions a:first-child:hover {color:white}
 .studio-actions a:last-child {border-bottom:1px solid;padding-block:6px}
@@ -77,9 +77,10 @@
   font-size:clamp(68px,8vw,116px);
   line-height:1;
 }
-.studio footer {background:#14120e;color:var(--groove-yellow)}
-.studio-footer {display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:30px;font-size:12px}
-.studio-footer a:hover {text-decoration:underline}
+.studio .site-footer {background:var(--groove-yellow);color:#14120e}
+.studio .footer-groove h2 {color:inherit}
+.studio .footer-bottom {border-color:#14120e55}
+.studio .site-footer a:focus-visible {outline-color:currentColor}
 @media (max-width:760px) {
   .studio-hero {flex-direction:column;justify-content:center;text-align:center;gap:34px;padding-block:34px 54px}
   .studio-print {order:-1;width:min(56vw,254px)}
@@ -88,25 +89,23 @@
   .studio-copy h1 {font-size:clamp(38px,11vw,62px)}
   .studio-intro {margin:20px auto 0}
   .studio-actions {justify-content:center;margin-top:24px}
-  .studio-footer {flex-wrap:wrap;justify-content:center}
-  .studio-footer span {order:1;width:100%;text-align:center}
 }
 
 .studio .eyebrow {text-transform:uppercase}
-.studio h2 {font-size:clamp(38px,5.1vw,76px);line-height:1.04;letter-spacing:-.05em}
+.studio main h2 {font-size:clamp(38px,5.1vw,76px);line-height:1.04;letter-spacing:-.05em}
 .studio .icon {vertical-align:middle}
 .studio :is(button,a) {touch-action:manipulation}
 .studio .gift-collection {background:var(--paper)}
-.gift-collection .section,.studio .gift-details,.gift-contact .section {padding-block:clamp(56px,7vw,104px)}
+.gift-collection .section,.studio .gift-details {padding-block:clamp(56px,7vw,104px)}
 .gift-row {display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.gift-row a,.gift-message button {
+.gift-row a {
   display:inline-flex;align-items:center;gap:10px;
   font:600 14px/1.5 Arial,sans-serif;
   border-bottom:1px solid currentColor;padding-block:6px;
 }
 .gift-intro {max-width:56ch;margin-top:20px;font-size:clamp(16px,1.35vw,19px)}
 .gift-arrows {display:flex;gap:10px}
-.gift-collection button,.gift-details button,.gift-message button {color:inherit;cursor:pointer;background:transparent}
+.gift-collection button,.gift-details button {color:inherit;cursor:pointer;background:transparent}
 .gift-arrows button {
   display:grid;place-items:center;
   width:46px;height:46px;
@@ -152,24 +151,21 @@
 .gift-hint {font-size:14px;margin-top:10px;line-height:1.5}
 .gift-price {margin-top:24px;padding-top:20px;border-top:1px solid #14120e66}
 .gift-price strong {font:normal 40px/1 Georgia,serif;letter-spacing:-.04em}
-.gift-contact {background:#14120e;color:var(--paper);text-align:center}
-.gift-contact .eyebrow,.gift-contact h2 {color:var(--groove-yellow)}
-.gift-contact .gift-intro {margin-inline:auto}
-.gift-message {
-  max-width:540px;margin:30px auto;
-  border-radius:18px 18px 18px 0;
-  background:var(--paper);color:#14120e;text-align:left;padding:22px 26px;
+.gift-contact {background:var(--paper)}
+.gift-inquiry {display:grid;padding-block:clamp(34px,4vw,60px);grid-template-columns:min(24vw,280px) minmax(0,580px);justify-content:center;gap:6%;align-items:center}
+.gift-inquiry img {width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:48% 48% 0 0;box-shadow:6px 6px var(--groove-yellow)}
+.studio .gift-inquiry h2 {font-size:clamp(29px,3.4vw,48px);text-wrap:balance}
+@media(max-width:760px) {
+  .gift-inquiry {grid-template-columns:100%;gap:24px;text-align:center}
+  .gift-inquiry img {width:min(42vw,176px);aspect-ratio:1;object-position:center 25%;margin:auto}
 }
-.gift-message p {user-select:text;overflow-wrap:anywhere}
-.gift-message button {border:0;border-bottom:1px solid;margin-top:12px;text-align:left}
-.gift-contact .section > a {
+.gift-inquiry a {
+  margin-top:22px;font-size:13px;letter-spacing:.06em;
   display:inline-flex;gap:16px;align-items:center;
-  padding:18px 28px;border-radius:36px;font-weight:600;
+  padding:14px 22px;border-radius:36px;font-weight:600;
   color:#14120e;background:var(--groove-yellow);
 }
-.gift-contact .section > a:hover {background:var(--paper)}
-.gift-contact .section > a:focus-visible {outline-color:var(--paper)}
-.studio footer {border-top:1px solid #fddb5555}
+.gift-inquiry a:hover {background:#14120e;color:var(--groove-yellow)}
 @media(prefers-reduced-motion:no-preference) {
   .gift-gallery {scroll-behavior:smooth}
 }
@@ -190,5 +186,8 @@
   .gift-gallery {gap:12px}
   .gift-gallery button {flex-basis:68%}
   .gift-collection h2 {font-size:clamp(31px,8vw,38px);max-width:60%}
-  .gift-message {padding:20px}
 }
+
+.studio .groove-notice {background:var(--paper)}
+.studio .groove-notice a {padding:14px 38px 14px 14px;gap:14px}
+.studio .groove-notice img {width:30%;aspect-ratio:4/5;object-fit:cover}

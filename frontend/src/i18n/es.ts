@@ -123,7 +123,7 @@ export default {
   "unsure": "No tienes que saber qué necesitas.",
   "togetherFirst": "Lo descubrimos en la primera conversación.",
   "startingPoint": "/ TU PUNTO DE PARTIDA",
-  "seeServices": "Explora los servicios",
+  "seeServices": "Explora las asesorías",
   "home": "Volver al inicio",
   "myStory": "CONOCE A JAVI · MI HISTORIA",
   "ocean": "Crucé un océano",
