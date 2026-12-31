@@ -8,6 +8,10 @@ const metadata = {
     en: ['La Javi Paz · Founder & entrepreneur', 'Meet Javiera Paz, founder of GROOVE Studios and image consultant in Stockholm and online.'],
     sv: ['La Javi Paz · Grundare & entreprenör', 'Lär känna Javiera Paz, grundare av GROOVE Studios och stilrådgivare i Stockholm och online.'],
   },
+  groove: {
+    en: ['Groove Studios · Personalised gifts', 'Explore the Groove Studios catalogue and share your idea with Javi to create a personalised gift.'],
+    sv: ['Groove Studios · Personliga presenter', 'Bläddra i katalogen från Groove Studios och berätta om din idé för Javi så skapar ni en personlig present tillsammans.'],
+  },
   asesoria: {
     en: ['Image consulting · La Javi Paz', 'Discover the colours, cuts and details that feel like you. Personal image consulting in Stockholm and online.'],
     sv: ['Stilrådgivning · La Javi Paz', 'Hitta färger, snitt och detaljer som känns som du. Personlig stilrådgivning i Stockholm och online.'],
